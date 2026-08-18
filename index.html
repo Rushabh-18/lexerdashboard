@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LEXER • Personal Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="stars"></canvas><div class="aurora"></div>
+<main>
+<header class="nav">
+  <div class="logo">LEXER<span>•</span></div>
+  <div id="greeting">Good afternoon</div>
+  <div class="nav-actions"><button id="wallBtn">🖼️ Wallpaper</button><button id="themeBtn">☀️</button></div>
+</header>
+
+<section class="hero">
+  <div class="clock" id="clock">00:00</div>
+  <div id="date" class="date"></div>
+  <div class="quote" id="quote"></div>
+  <form id="searchForm" class="search">
+    <span>⌕</span><input id="searchInput" placeholder="Search Google or type a URL" autocomplete="off">
+    <select id="engine"><option value="google">Google</option><option value="youtube">YouTube</option><option value="github">GitHub</option></select>
+  </form>
+</section>
+
+<section class="dashboard">
+  <article class="card wide">
+    <div class="head"><h2>⚡ Quick Launch</h2><button class="ghost" id="editLinks">Edit</button></div>
+    <div class="launch" id="launch"></div>
+  </article>
+
+  <article class="card">
+    <div class="head"><h2>📅 Calendar</h2><span id="month"></span></div>
+    <div class="calendar" id="calendar"></div>
+  </article>
+
+  <article class="card">
+    <div class="head"><h2>🎯 GATE 2027</h2><b id="gatePct">0%</b></div>
+    <div class="bar"><i id="gateBar"></i></div>
+    <div class="mini-stats"><div><b id="hours">0</b><small>Hours</small></div><div><b id="pyqs">0</b><small>PYQs</small></div><div><b id="days">—</b><small>Days</small></div></div>
+    <button class="action" id="gateEdit">Update</button>
+  </article>
+
+  <article class="card wide">
+    <div class="head"><h2>📚 Subject Progress</h2><span>GATE CSE</span></div>
+    <div id="subjects" class="subjects"></div>
+  </article>
+
+  <article class="card">
+    <div class="head"><h2>✅ Tasks</h2><span id="taskCount">0/0</span></div>
+    <form id="taskForm" class="taskform"><input id="taskInput" placeholder="Add task"><button>+</button></form>
+    <ul id="tasks"></ul>
+  </article>
+
+  <article class="card">
+    <div class="head"><h2>🍅 Focus</h2><span id="focusLabel">Pomodoro</span></div>
+    <div id="timer" class="timer">25:00</div>
+    <div class="timerbuttons"><button class="action" id="start">Start</button><button class="ghost" id="reset">Reset</button></div>
+    <div class="streak">🔥 Study streak: <b id="streak">0</b> days</div>
+  </article>
+
+  <article class="card">
+    <div class="head"><h2>🎵 Music</h2><span>Spotify</span></div>
+    <div class="music">
+      <div class="album">♫</div><div><b>Your focus playlist</b><small>Open Spotify Web Player</small></div>
+    </div>
+    <a class="spotify" href="https://open.spotify.com/" target="_blank">Open Spotify ↗</a>
+  </article>
+
+  <article class="card">
+    <div class="head"><h2>🌤️ Weather</h2><button class="ghost" id="weatherBtn">Refresh</button></div>
+    <div class="weather"><span id="weatherIcon">🌤️</span><b id="temp">--°</b></div>
+    <small id="weatherText">Allow location to load local weather.</small>
+  </article>
+
+  <article class="card">
+    <div class="head"><h2>💻 System</h2><span>Live</span></div>
+    <div class="rows"><p>Network <b id="network">—</b></p><p>Screen <b id="screen">—</b></p><p>Battery <b id="battery">—</b></p></div>
+  </article>
+</section>
+<footer>LEXER Personal Dashboard • <span id="year"></span></footer>
+</main>
+
+<div class="modal hidden" id="gateModal"><div class="modalbox"><button class="x" data-close>×</button><h2>Update GATE</h2>
+<label>Overall completion %<input id="pIn" type="number" min="0" max="100"></label>
+<label>Study hours<input id="hIn" type="number" min="0"></label>
+<label>PYQs solved<input id="qIn" type="number" min="0"></label><button class="primary" id="saveGate">Save</button></div></div>
+
+<div class="modal hidden" id="wallModal"><div class="modalbox"><button class="x" data-close>×</button><h2>Custom wallpaper</h2>
+<p>Choose an image from your laptop.</p><input type="file" id="wallInput" accept="image/*"><button class="primary" id="clearWall">Use default background</button></div></div>
+
+<script src="script.js"></script>
+</body>
+</html>
